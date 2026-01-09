@@ -23,11 +23,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200`}
       >
-        {children}
+        <div className="fixed inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
+        <div className="fixed inset-0 bg-gradient-to-tr from-emerald-900/20 via-slate-950 to-slate-950 -z-10" />
+        <div className="relative z-0">
+          {children}
+        </div>
       </body>
     </html>
   );
